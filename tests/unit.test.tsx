@@ -13,6 +13,7 @@ import {
   analyze,
   tips,
   failure,
+  resetTime,
   type Report,
   type Repo,
 } from "../src/lib/model";
@@ -53,4 +54,16 @@ test("search validation", () => {
   fireEvent.change(screen.getByRole("textbox"), { target: { value: "bad!" } });
   fireEvent.click(screen.getByRole("button"));
   expect(screen.getByRole("alert")).toBeTruthy();
+});
+test("rate limits honor reset time and retry-after", () => {
+  expect(
+    resetTime(
+      403,
+      { "x-ratelimit-remaining": "0", "x-ratelimit-reset": "500" },
+      1000,
+    ),
+  ).toBe(501000);
+  expect(resetTime(429, { "retry-after": "90" }, 1000)).toBe(91000);
+  expect(resetTime(403, {}, 1000)).toBe(0);
+  expect(resetTime(429, {}, 1000)).toBe(61000);
 });

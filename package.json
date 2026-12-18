@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint src tests",
     "typecheck": "tsc --noEmit",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "snapshot": "node scripts/snapshot.mjs"
   },
   "keywords": [],
   "author": "Khyati",

@@ -26,7 +26,21 @@ function Counter({ n }: { n: number | null }) {
 export function useReport(user: string) {
   const [d, set] = useState<Report>(),
     [msg, status] = useState("Connecting to GitHub"),
-    [error, fail] = useState("");
+    [error, fail] = useState(""),
+    [retryAt, schedule] = useState(0),
+    [attempt, retry] = useState(0);
+  useEffect(() => {
+    if (!retryAt) return;
+    const id = setTimeout(
+      () => {
+        schedule(0);
+        fail("");
+        retry((n) => n + 1);
+      },
+      Math.max(1000, retryAt - Date.now() + 500),
+    );
+    return () => clearTimeout(id);
+  }, [retryAt]);
   useEffect(() => {
     if (!user) return;
     const abort = new AbortController();
@@ -45,6 +59,7 @@ export function useReport(user: string) {
         for (const line of lines) {
           const x = JSON.parse(line);
           if (x.stage) status(x.stage);
+          if (x.retryAt) schedule(x.retryAt);
           if (x.error) fail(x.error);
           if (x.data) {
             set(x.data);
@@ -67,8 +82,8 @@ export function useReport(user: string) {
         fail("Connection interrupted. Retry the search.");
     });
     return () => abort.abort();
-  }, [user]);
-  return { d, msg, error };
+  }, [user, attempt]);
+  return { d, msg, error, retryAt };
 }
 function Roadmap({ d }: { d: Report }) {
   const items = tips(d);
@@ -111,13 +126,23 @@ export function Dashboard({
   state: ReturnType<typeof useReport>;
   compact?: boolean;
 }) {
-  const { d, msg, error } = state,
+  const { d, msg, error, retryAt } = state,
     modal = useRef<HTMLDialogElement>(null);
   const [saved, save] = useState<boolean>();
+  const notice = retryAt ? (
+    <p role="status">
+      Automatic retry at {new Date(retryAt).toLocaleTimeString()}.
+    </p>
+  ) : null;
   if (error)
     return (
       <article role="alert">
-        {error} <button onClick={() => location.reload()}>Retry</button>
+        {error}{" "}
+        {notice || (
+          <button className="chip" onClick={() => location.reload()}>
+            Retry
+          </button>
+        )}
       </article>
     );
   if (!d)
@@ -202,6 +227,7 @@ export function Dashboard({
           {p.public_repos} public repositories by recent push · contributions
           over the past year
         </p>
+        {notice}
         {d.warnings.map((w) => (
           <p key={w}>{w}</p>
         ))}

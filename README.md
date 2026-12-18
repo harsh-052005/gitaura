@@ -66,3 +66,7 @@ Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, then `npm 
 Roadmap priorities include shared rate limiting, deeper documentation checks and longitudinal comparisons.
 
 Designed and developed by Khyati. [MIT](LICENSE).
+
+### Local fallback during rate limits
+
+On a trusted local machine with Node 24 and GitHub CLI signed in, run `npm run snapshot -- USERNAME` to save a public REST report locally. Anyone using that local server can request the saved public report. The server never invokes the CLI. Snapshot files are excluded from Git and Vercel. During a rate limit, GitAura can reuse a previous report less than 24 hours old and automatically retries after reset. Delete the corresponding file in .local-reports to remove it from disk.

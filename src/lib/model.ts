@@ -180,3 +180,25 @@ export const failure = (status: number) =>
     : status === 403 || status === 429
       ? "GitHub access limited. Try again after the rate limit resets."
       : "GitHub unavailable. Please retry.";
+
+export function resetTime(
+  status: number,
+  headers: Record<string, string> = {},
+  now = Date.now(),
+) {
+  if (
+    status !== 429 &&
+    (status !== 403 ||
+      (headers["x-ratelimit-remaining"] !== "0" && !headers["retry-after"]))
+  )
+    return 0;
+  const reset =
+    headers["x-ratelimit-remaining"] === "0"
+      ? Number(headers["x-ratelimit-reset"]) * 1000
+      : 0;
+  const retry = Number(headers["retry-after"]) * 1000;
+  return (
+    Math.max(reset > now ? reset + 1000 : 0, retry > 0 ? now + retry : 0) ||
+    now + 60000
+  );
+}

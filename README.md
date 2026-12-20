@@ -1,5 +1,7 @@
 # <img src="public/logo.svg" width="38" alt=""> GitAura
 
+[**Open GitAura**](https://khyatityagi.github.io/gitaura/) · [Compare developers](https://khyatityagi.github.io/gitaura/compare/)
+
 **Your code tells a story.** Explore public GitHub projects, discover a developer persona and turn visible gaps into a personal checklist.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6) ![License](https://img.shields.io/badge/license-MIT-a3e635)
@@ -55,9 +57,15 @@ Consistency carries 25%, documentation 20%, collaboration 15%, maintenance 15%, 
 
 Up to 300 repositories, six language responses and three original file trees contribute. File checks are heuristics. Forks can inflate totals. Restricted calendars and the token owner's calendar are withheld. Without GraphQL the activity chart shows repository creation only. Anonymous quotas are shared by IP. Cache and request limits are per server instance. Exported avatars depend on image availability.
 
+## GitHub Pages
+
+The [live site](https://khyatityagi.github.io/gitaura/) uses the GitHub REST API directly from each visitor’s browser. GitHub applies anonymous request limits. Results are cached per tab for one hour. Use `/gitaura/analyze/?user=khyatityagi` for shareable profile URLs. No secrets are required. Token-backed calendars, collaboration metrics, server snapshots and dynamic social previews require the full Next.js server.
+
+The [Pages workflow](.github/workflows/pages.yml) runs tests, builds the static site with `npm run build:pages` and publishes `pages-out/` on pushes to main. The separate server build remains available for local development or Vercel.
+
 ## Verify and deploy
 
-Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, then `npm start`. In another terminal run `npm run e2e` with Google Chrome installed. LIVE=1 uses the live API. Import this repository in Vercel using the Next.js preset, configure the environment above and deploy main. No verified production URL is available yet.
+Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, then `npm start`. In another terminal run `npm run e2e` with Google Chrome installed. LIVE=1 uses the live API. Import this repository in Vercel using the Next.js preset, configure the environment above and deploy main.
 
 ## Learn and contribute
 

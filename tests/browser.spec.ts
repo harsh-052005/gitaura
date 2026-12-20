@@ -66,3 +66,34 @@ test("public analysis journey", async ({ page }) => {
   await check(1440, "comparison");
   expect(errors).toEqual([]);
 });
+
+for (const width of [375, 1440]) {
+  test(`navigation and direct reloads at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("response", (response) => {
+      if (response.status() >= 500) errors.push(response.url());
+    });
+    await page.goto("/");
+    for (const label of ["Compare", "Methodology", "Privacy"]) {
+      const mobile = width === 375 && label !== "Privacy";
+      if (mobile) await page.getByRole("button", { name: "Menu" }).click();
+      const container =
+        label === "Privacy" ? "footer" : mobile ? "dialog" : "nav";
+      await page
+        .locator(container)
+        .getByRole("link", { name: label, exact: true })
+        .click();
+      await expect(page).toHaveURL("/" + label.toLowerCase());
+      const heading = page.getByRole("heading", {
+        name: label === "Compare" ? "Compare developers" : label,
+        exact: true,
+      });
+      await expect(heading).toBeVisible();
+      expect((await page.reload())?.status()).toBe(200);
+      await expect(heading).toBeVisible();
+    }
+    expect(errors).toEqual([]);
+  });
+}

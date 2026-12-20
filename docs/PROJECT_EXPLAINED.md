@@ -14,7 +14,7 @@ Think of the browser as a reader and the server as a librarian. The reader asks 
 
 ## Why results differ
 
-Each server instance keeps up to 60 promises keyed by lowercase username. A promise represents work in progress or its result. A second request can wait for the same work. Entries expire for reuse after 15 minutes. A cold server starts empty. This is cheap but different instances may repeat work.
+Each server instance keeps up to 60 promises keyed by lowercase username. A promise represents work in progress or its result. A second request can wait for the same work. Entries expire for reuse after an hour for anonymous requests and 15 minutes for authenticated ones. A cold server starts empty. This is cheap but different instances may repeat work.
 
 Suppose only documentation and maintenance are measured, at 80 and 40. The weighted result is (80 × 20 + 40 × 15) / 35, which rounds to 63. Only 35% of weights were available. The same number with complete coverage would mean something different. The persona uses the first matching rule in analyze(). For example, five measured languages lead to Polyglot unless a higher-priority activity or collaboration rule matched.
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Sun, Moon, Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { username } from "../lib/model";
-export const repo = "https://github.com/harsh-052005/gitaura";
+export const repo = "https://github.com/khyatityagi/gitaura";
 export function Brand() {
   return (
     <Link className="brand" href="/">

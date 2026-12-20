@@ -1,5 +1,5 @@
 import { load } from "@/lib/github";
-import { readFile } from "node:fs/promises";
+import { readFile, lstat, writeFile, rename, unlink } from "node:fs/promises";
 import { Octokit } from "octokit";
 import { username, failure, resetTime, type Report } from "@/lib/model";
 const api = new Octokit({
@@ -12,15 +12,38 @@ const cache = new Map<
   { until: number; retryAt?: number; result: Promise<Report> }
 >();
 let blockedUntil = 0;
+const reportPath = (key: string) =>
+  process.cwd() + "/.local-reports/" + key + ".json";
+
+// Only refresh REST snapshots explicitly enabled by the local operator.
+async function refreshSnapshot(key: string, d: Report) {
+  if (
+    process.env.VERCEL ||
+    process.env.GITHUB_TOKEN ||
+    d.p.login.toLowerCase() !== key ||
+    d.r.length < Math.min(300, d.p.public_repos) ||
+    d.warnings.some((w) => /incomplete|unavailable/i.test(w))
+  )
+    return d;
+  const file = reportPath(key);
+  try {
+    if (!(await lstat(file)).isFile()) return d;
+    const temp = file + "." + crypto.randomUUID() + ".tmp";
+    try {
+      await writeFile(temp, JSON.stringify(d), { mode: 0o600, flag: "wx" });
+      await rename(temp, file);
+    } finally {
+      await unlink(temp).catch(() => undefined);
+    }
+  } catch {
+    /* Disk caching is optional. */
+  }
+  return d;
+}
 async function snapshot(key: string) {
   if (process.env.VERCEL) return;
   try {
-    const d: Report = JSON.parse(
-      await readFile(
-        process.cwd() + "/.local-reports/" + key + ".json",
-        "utf8",
-      ),
-    );
+    const d: Report = JSON.parse(await readFile(reportPath(key), "utf8"));
     if (
       d.p.login.toLowerCase() === key &&
       Date.now() - Date.parse(d.time) < 86400000
@@ -89,13 +112,31 @@ export async function GET(
             }
             if (cache.size >= 60) cache.delete(cache.keys().next().value!);
             entry = {
-              until: Date.now() + 900000,
+              until: Date.now() + (process.env.GITHUB_TOKEN ? 900000 : 3600000),
               result: load(
                 key,
                 (stage) => send({ stage }),
                 get,
                 process.env.GITHUB_TOKEN ? api : undefined,
-              ),
+              ).then(async (data) => {
+                if (blockedUntil > Date.now()) {
+                  const saved = await snapshot(key);
+                  const report = saved ?? data;
+                  const result = {
+                    ...report,
+                    warnings: [
+                      ...report.warnings,
+                      saved
+                        ? "GitHub request limit reached. Showing a saved public report."
+                        : "GitHub request limit reached. Some data is missing.",
+                    ],
+                  };
+                  entry!.until = blockedUntil;
+                  entry!.retryAt = blockedUntil;
+                  return result;
+                }
+                return refreshSnapshot(key, data);
+              }),
             };
             cache.set(key, entry);
           }

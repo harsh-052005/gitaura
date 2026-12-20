@@ -1,4 +1,15 @@
 export default function Page() {
+  if (process.env.NEXT_PUBLIC_BASE_PATH)
+    return (
+      <div className="prose">
+        <h2>Privacy</h2>GitHub Pages serves this site. Your browser requests
+        public data directly from GitHub without credentials. Reports are reused
+        for an hour in session storage and cleared when the tab closes. Shared
+        links and hosting logs can include usernames. Theme, recent searches,
+        favorites and checklists stay in local storage. Clear site data to
+        remove them.
+      </div>
+    );
   return (
     <div className="prose">
       <h2>Privacy</h2>Searches reach our host and GitHub. The server reuses

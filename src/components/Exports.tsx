@@ -1,3 +1,4 @@
+import { basePath, profileRoute } from "../lib/paths";
 import { useState } from "react";
 import { analyze, type Report } from "@/lib/model";
 export default function Exports({ d }: { d: Report }) {
@@ -5,7 +6,7 @@ export default function Exports({ d }: { d: Report }) {
     [notice, say] = useState("");
   const a = analyze(d),
     u = d.p.login,
-    url = location.origin + "/analyze/" + u;
+    url = location.origin + basePath + profileRoute(u);
   async function copy(text: string) {
     try {
       await navigator.clipboard.writeText(text);

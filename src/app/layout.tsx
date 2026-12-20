@@ -1,3 +1,4 @@
+import { basePath } from "@/lib/paths";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Brand, Header, repo } from "@/components/Common";
@@ -21,8 +22,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <footer>
           <Brand />
           Designed and developed by Khyati.<a href={repo}>GitHub</a>
-          <a href="/methodology">Methodology</a>
-          <a href="/privacy">Privacy</a>
+          <a href={basePath + "/methodology/"}>Methodology</a>
+          <a href={basePath + "/privacy/"}>Privacy</a>
           <a href={repo + "/blob/main/LICENSE"}>MIT License</a>Powered by GitHub
           API
         </footer>

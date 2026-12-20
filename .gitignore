@@ -11,3 +11,6 @@ playwright-report
 .old-deps
 
 .local-reports/
+
+.pages-build-*/
+pages-out/

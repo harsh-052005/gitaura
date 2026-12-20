@@ -1,4 +1,5 @@
 "use client";
+import { basePath, comparePath } from "../lib/paths";
 import { useEffect, useState, useRef } from "react";
 import { animate, useReducedMotion } from "motion/react";
 import { analyze, labels, streak, tips, type Report } from "@/lib/model";
@@ -44,7 +45,28 @@ export function useReport(user: string) {
   useEffect(() => {
     if (!user) return;
     const abort = new AbortController();
+    function remember(data: Report) {
+      set(data);
+      try {
+        localStorage.recent = JSON.stringify(
+          [
+            ...new Set([user, ...JSON.parse(localStorage.recent || "[]")]),
+          ].slice(0, 10),
+        );
+      } catch {}
+    }
     async function run() {
+      if (basePath) {
+        const { publicReport } = await import("@/lib/public-report");
+        const x = await publicReport(user, (message) => {
+          if (!abort.signal.aborted) status(message);
+        });
+        if (abort.signal.aborted) return;
+        if (x.retryAt) schedule(x.retryAt);
+        if (x.error) fail(x.error);
+        if (x.data) remember(x.data);
+        return;
+      }
       const res = await fetch("/api/" + encodeURIComponent(user), {
         signal: abort.signal,
       });
@@ -62,17 +84,7 @@ export function useReport(user: string) {
           if (x.retryAt) schedule(x.retryAt);
           if (x.error) fail(x.error);
           if (x.data) {
-            set(x.data);
-            try {
-              localStorage.recent = JSON.stringify(
-                [
-                  ...new Set([
-                    user,
-                    ...JSON.parse(localStorage.recent || "[]"),
-                  ]),
-                ].slice(0, 10),
-              );
-            } catch {}
+            remember(x.data);
           }
         }
       }
@@ -148,7 +160,12 @@ export function Dashboard({
   if (!d)
     return (
       <article role="status">
-        <img className="animate-pulse" width="64" alt="" src="/logo.svg" />
+        <img
+          className="animate-pulse"
+          width="64"
+          alt=""
+          src={basePath + "/logo.svg"}
+        />
         {msg}
         <div className="animate-pulse h-28 my-6 rounded-xl bg-gray-500/15" />
       </article>
@@ -207,7 +224,7 @@ export function Dashboard({
         {p.followers} followers · {p.following} following
         <div className="row">
           <a href={p.html_url}>View on GitHub ↗</a>
-          <a href={"/compare?a=" + p.login}>Compare</a>
+          <a href={comparePath + "?a=" + p.login}>Compare</a>
           <button
             onClick={() => {
               localStorage.favorites = JSON.stringify(

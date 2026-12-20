@@ -1,4 +1,5 @@
 "use client";
+import { basePath, comparePath, profileRoute } from "../lib/paths";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Sun, Moon, Menu } from "lucide-react";
@@ -8,7 +9,7 @@ export const repo = "https://github.com/khyatityagi/gitaura";
 export function Brand() {
   return (
     <Link className="brand" href="/">
-      <img width="40" alt="" src="/logo.svg" />
+      <img width="40" alt="" src={basePath + "/logo.svg"} />
       GitAura
     </Link>
   );
@@ -38,7 +39,7 @@ export function Search() {
           const u = username.safeParse(
             new FormData(e.currentTarget).get("user"),
           );
-          if (u.success) router.push("/analyze/" + u.data);
+          if (u.success) router.push(profileRoute(u.data));
           else set("Use 1–39 letters or numbers with single internal hyphens.");
         }}
       >
@@ -86,8 +87,8 @@ export function Header() {
   const links = (
     <>
       <Link href="/#features">Features</Link>
-      <a href="/compare">Compare</a>
-      <a href="/methodology">Methodology</a>
+      <a href={comparePath}>Compare</a>
+      <a href={basePath + "/methodology/"}>Methodology</a>
     </>
   );
   return (
@@ -130,7 +131,7 @@ export function Header() {
           <div key={i}>
             <h3>{i ? "Favorites" : "Recent"}</h3>
             {list.map((u) => (
-              <a key={u} href={"/analyze/" + encodeURIComponent(u)}>
+              <a key={u} href={basePath + profileRoute(u)}>
                 {" "}
                 @{u}{" "}
               </a>

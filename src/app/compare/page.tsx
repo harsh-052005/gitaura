@@ -1,4 +1,5 @@
 "use client";
+import { comparePath } from "@/lib/paths";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Dashboard, useReport } from "@/components/Report";
@@ -17,7 +18,7 @@ function Compare() {
     <section>
       <small>Side by side</small>
       <h2>Compare developers</h2>
-      <form className="row" action="/compare">
+      <form className="row" action={comparePath}>
         {[a, b].map((x, i) => (
           <input
             name={i ? "b" : "a"}

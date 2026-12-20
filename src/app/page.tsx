@@ -1,4 +1,5 @@
 "use client";
+import { comparePath, profileRoute } from "@/lib/paths";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -32,7 +33,7 @@ export default function Home() {
             technical strengths, and opportunities to grow.
           </p>
           <Search />
-          <Link className="sample" href="/analyze/octocat">
+          <Link className="sample" href={profileRoute("octocat")}>
             Explore a sample profile <ArrowUpRight size={16} />
           </Link>
         </div>
@@ -85,7 +86,7 @@ export default function Home() {
                       guidelines
                     </details>,
                     <Art key="a" />,
-                    <a key="c" href="/compare">
+                    <a key="c" href={comparePath}>
                       Compare two profiles ↗<progress value={7} max={10} />
                       <progress
                         style={{ accentColor: "#a78bfa" }}

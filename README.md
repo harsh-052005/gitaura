@@ -1,6 +1,6 @@
 # <img src="public/logo.svg" width="38" alt=""> GitAura
 
-[**Open GitAura**](https://khyatityagi.github.io/gitaura/) · [Compare developers](https://khyatityagi.github.io/gitaura/compare/)
+[**Open GitAura**](https://harsh-052005.github.io/gitaura/) · [Compare developers](https://harsh-052005.github.io/gitaura/compare/)
 
 **Your code tells a story.** Explore public GitHub projects, discover a developer persona and turn visible gaps into a personal checklist.
 
@@ -42,7 +42,7 @@ Tailwind CSS and custom styles define the themes. Canvas draws the globe. Motion
 Use Node 24 and npm with Git installed.
 
 ```sh
-git clone https://github.com/khyatityagi/gitaura.git
+git clone https://github.com/harsh-052005/gitaura.git
 cd gitaura
 npm ci
 cp .env.example .env.local
@@ -59,7 +59,7 @@ Up to 300 repositories, six language responses and three original file trees con
 
 ## GitHub Pages
 
-The [live site](https://khyatityagi.github.io/gitaura/) uses the GitHub REST API directly from each visitor’s browser. GitHub applies anonymous request limits. Results are cached per tab for one hour. Use `/gitaura/analyze/?user=khyatityagi` for shareable profile URLs. No secrets are required. Token-backed calendars, collaboration metrics, server snapshots and dynamic social previews require the full Next.js server.
+The [live site](https://harsh-052005.github.io/gitaura/) uses the GitHub REST API directly from each visitor’s browser. GitHub applies anonymous request limits. Results are cached per tab for one hour. Use `/gitaura/analyze/?user=harsh-052005` for shareable profile URLs. No secrets are required. Token-backed calendars, collaboration metrics, server snapshots and dynamic social previews require the full Next.js server.
 
 The [Pages workflow](.github/workflows/pages.yml) runs tests, builds the static site with `npm run build:pages` and publishes `pages-out/` on pushes to main. The separate server build remains available for local development or Vercel.
 
@@ -73,7 +73,7 @@ Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, then `npm 
 
 Roadmap priorities include shared rate limiting, deeper documentation checks and longitudinal comparisons.
 
-Designed and developed by Khyati. [MIT](LICENSE).
+Designed and developed by Harsh Sinha. [MIT](LICENSE).
 
 ### Local fallback during rate limits
 

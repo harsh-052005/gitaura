@@ -21,7 +21,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main>{children}</main>
         <footer>
           <Brand />
-          Designed and developed by Khyati.<a href={repo}>GitHub</a>
+          Designed and developed by Harsh Sinha.<a href={repo}>GitHub</a>
           <a href={basePath + "/methodology/"}>Methodology</a>
           <a href={basePath + "/privacy/"}>Privacy</a>
           <a href={repo + "/blob/main/LICENSE"}>MIT License</a>Powered by GitHub

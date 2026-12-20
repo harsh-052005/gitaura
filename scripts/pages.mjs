@@ -34,7 +34,7 @@ execFileSync(
     env: {
       ...process.env,
       NEXT_PUBLIC_BASE_PATH: "/gitaura",
-      NEXT_PUBLIC_APP_URL: "https://khyatityagi.github.io/gitaura/",
+      NEXT_PUBLIC_APP_URL: "https://harsh-052005.github.io/gitaura/",
     },
   },
 );

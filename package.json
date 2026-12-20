@@ -14,7 +14,7 @@
     "build:pages": "node scripts/pages.mjs"
   },
   "keywords": [],
-  "author": "Khyati",
+  "author": "Harsh Sinha",
   "license": "MIT",
   "private": true,
   "dependencies": {
